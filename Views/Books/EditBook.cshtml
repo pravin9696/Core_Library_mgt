@@ -1,0 +1,46 @@
+﻿@model Book
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<!-- Add Book Modal -->
+<div>
+    
+        <form asp-controller="Books" asp-action="EditBook" method="post">
+          
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" asp-for=@Model.Title />
+                    <span class="invalid-feedback" asp-validation-for=@Model.Title ></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Author</label>
+                    <input type="text" class="form-control" asp-for="@Model.Author"  required />
+                    <span class="invalid-feedback" asp-validation-for=@Model.Author></span>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Genre</label>
+                    <select class="form-select" asp-for="@Model.Genre">
+                        <option>Fiction</option>
+                        <option>Non-fiction</option>
+                        <option>Science</option>
+                        <option>History</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Year</label>
+                    <input type="text" class="form-control" asp-for="@Model.Year" required />
+                    <span class="invalid-feedback" asp-validation-for=@Model.Year></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+        </form>
+ 
+</div>

@@ -1,0 +1,7 @@
+
+body { background-color: #f8fafc; }
+.card { border: none; border-radius: 1rem; }
+.card .card-body { padding: 1.25rem 1.25rem; }
+.navbar-brand { letter-spacing: 0.3px; }
+.table thead th { white-space: nowrap; }
+footer { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }

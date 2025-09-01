@@ -1,0 +1,137 @@
+﻿@model IEnumerable<Book>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="container">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row g-2 mb-3">
+                <div class="col-md">
+                    <input id="bookSearch" type="text" class="form-control" placeholder="Search books by title, author, ISBN…" />
+                </div>
+                <div class="col-auto">
+                    <select id="categoryFilter" class="form-select">
+                        <option value="">All categories</option>
+                        <option>Fiction</option>
+                        <option>Non-fiction</option>
+                        <option>Science</option>
+                        <option>History</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" id="booksTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Genre</th>
+                            <th>Year</th>
+                            
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var Bk in Model)
+                        {
+                            <tr>
+                                <td>@Bk.Title</td>
+                                <td>@Bk.Author</td>
+                                <td>@Bk.Genre</td>                              
+                                <td>@Bk.Year</td>
+                                <td class="text-end">
+
+                                    <a class="btn btn-sm btn-outline-secondary bi bi-pencil" asp-action="EditBook" asp-controller="Books" asp-route-id=@Bk.Id></a>
+                                                                        
+                                    <a class="btn btn-sm btn-outline-danger bi bi-trash" asp-action="DeleteBook" asp-controller="Books" asp-route-id="@Bk.Id"></a>
+                                </td>
+                            </tr>
+                        }
+                        
+                      
+                       
+                    </tbody>
+                </table>
+            </div>
+
+            <nav>
+                <ul class="pagination justify-content-end" id="booksPagination"></ul>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- Add Book Modal -->
+<div class="modal fade" id="addBookModal" tabindex="-1" aria-labelledby="addBookLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content needs-validation" novalidate>
+            <div class="modal-header">
+                <h5 class="modal-title" id="addBookLabel">Add New Book</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" required />
+                    <div class="invalid-feedback">Please enter a title.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Author</label>
+                    <input type="text" class="form-control" required />
+                    <div class="invalid-feedback">Please enter an author.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ISBN</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <select class="form-select">
+                        <option>Fiction</option>
+                        <option>Non-fiction</option>
+                        <option>Science</option>
+                        <option>History</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Member Modal -->
+<div class="modal fade" id="addMemberModal" tabindex="-1" aria-labelledby="addMemberLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content needs-validation" novalidate>
+            <div class="modal-header">
+                <h5 class="modal-title" id="addMemberLabel">Add New Member</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" required />
+                    <div class="invalid-feedback">Please enter a full name.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required />
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-control" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
